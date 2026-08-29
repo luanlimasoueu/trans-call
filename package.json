@@ -1,0 +1,18 @@
+{
+  "name": "trans-call",
+  "description": "Twilio trial gather flow for freight qualification",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "twilio": "^5.9.0",
+    "ws": "^8.18.0"
+  }
+}

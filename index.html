@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twilio Trial Gather</title>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: rgba(15, 23, 42, 0.92);
+        --text: #e5eefc;
+        --muted: #94a3b8;
+        --accent: #f97316;
+        --border: rgba(148, 163, 184, 0.18);
+        --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(249, 115, 22, 0.2), transparent 28%),
+          radial-gradient(circle at top right, rgba(34, 197, 94, 0.14), transparent 26%),
+          linear-gradient(180deg, #020617 0%, #0b1324 100%);
+      }
+
+      .wrap {
+        max-width: 840px;
+        margin: 0 auto;
+        padding: 28px;
+      }
+
+      .hero {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(148, 163, 184, 0.12);
+        white-space: nowrap;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .panel-header {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .panel-header h2 {
+        margin: 0;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .panel-body { padding: 18px 20px 20px; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .full { grid-column: 1 / -1; }
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+
+      input, textarea {
+        width: 100%;
+        padding: 13px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.92);
+        color: var(--text);
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 146px;
+        resize: vertical;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 14px;
+        padding: 12px 16px;
+        font: inherit;
+        cursor: pointer;
+        transition: transform 0.15s ease, opacity 0.15s ease;
+      }
+
+      button:hover { transform: translateY(-1px); }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #fb7185);
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .btn-secondary {
+        background: rgba(148, 163, 184, 0.12);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .status {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: rgba(2, 6, 23, 0.7);
+        color: var(--muted);
+      }
+
+      .status strong { color: var(--text); }
+
+      .tips {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .card {
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .list li { margin: 0 0 8px; }
+
+      @media (max-width: 720px) {
+        .wrap { padding: 16px; }
+        .hero, .grid, .tips { grid-template-columns: 1fr; }
+        .hero { flex-direction: column; }
+        .actions { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Twilio Trial Gather</h1>
+          <p>
+            Suba no Git, publique na Vercel e teste uma conversa simples com perguntas em sequência.
+            O webhook público já vem do próprio deploy.
+          </p>
+        </div>
+        <div class="pill">
+          <span id="modeDot">●</span>
+          <span id="modeText">Pronto</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Configuração</h2>
+          <span class="small" style="color: var(--muted); font-size: 0.9rem;">sem baseUrl manual</span>
+        </div>
+        <div class="panel-body">
+          <div class="grid">
+            <div>
+              <label for="destinationPhoneNumber">Seu número</label>
+              <input id="destinationPhoneNumber" placeholder="+5511999990000" />
+            </div>
+            <div>
+              <label for="twilioPhoneNumber">Twilio from number</label>
+              <input id="twilioPhoneNumber" placeholder="+1XXXXXXXXXX" />
+            </div>
+            <div>
+              <label for="twilioAccountSid">Twilio Account SID</label>
+              <input id="twilioAccountSid" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxx" />
+            </div>
+            <div>
+              <label for="twilioAuthToken">Twilio Auth Token</label>
+              <input id="twilioAuthToken" type="password" placeholder="••••••••••••••••" />
+            </div>
+            <div class="full">
+              <label for="questions">Perguntas do frete</label>
+              <textarea id="questions" placeholder="Uma pergunta por linha"></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="saveAndCallBtn">Salvar e ligar</button>
+            <button class="btn-secondary" id="clearBtn">Limpar</button>
+          </div>
+
+          <div class="status">
+            <strong>Status:</strong> <span id="resultText">aguardando dados</span>
+            <br />
+            <strong>Deploy:</strong> <span id="deployUrl">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips">
+        <div class="card">
+          <h3>Como funciona</h3>
+          <ul class="list">
+            <li>O deploy da Vercel vira a URL pública dos webhooks.</li>
+            <li>O Twilio liga para o número que você informar.</li>
+            <li>O app faz as perguntas uma por uma com `Gather speech`.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Importante</h3>
+          <ul class="list">
+            <li>No trial, o número de destino precisa estar verificado.</li>
+            <li>Se a Twilio bloquear o webhook customizado, será limitação do trial.</li>
+            <li>Para testar localmente, use um túnel ou publique na Vercel.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const els = {
+        modeText: document.getElementById("modeText"),
+        modeDot: document.getElementById("modeDot"),
+        destinationPhoneNumber: document.getElementById("destinationPhoneNumber"),
+        twilioPhoneNumber: document.getElementById("twilioPhoneNumber"),
+        twilioAccountSid: document.getElementById("twilioAccountSid"),
+        twilioAuthToken: document.getElementById("twilioAuthToken"),
+        questions: document.getElementById("questions"),
+        saveAndCallBtn: document.getElementById("saveAndCallBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+        resultText: document.getElementById("resultText"),
+        deployUrl: document.getElementById("deployUrl"),
+      };
+
+      const defaultQuestions = [
+        "Qual o valor do frete que você está pedindo?",
+        "Você consegue carregar hoje?",
+        "Qual a origem e destino da carga?",
+      ];
+
+      function loadDraft() {
+        try {
+          return JSON.parse(localStorage.getItem("twilio-trial-draft") || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveDraft() {
+        localStorage.setItem(
+          "twilio-trial-draft",
+          JSON.stringify({
+            destinationPhoneNumber: els.destinationPhoneNumber.value,
+            twilioPhoneNumber: els.twilioPhoneNumber.value,
+            twilioAccountSid: els.twilioAccountSid.value,
+            twilioAuthToken: els.twilioAuthToken.value,
+            questions: els.questions.value,
+          })
+        );
+      }
+
+      function hydrate() {
+        const draft = loadDraft();
+        els.destinationPhoneNumber.value = draft.destinationPhoneNumber || "";
+        els.twilioPhoneNumber.value = draft.twilioPhoneNumber || "";
+        els.twilioAccountSid.value = draft.twilioAccountSid || "";
+        els.twilioAuthToken.value = draft.twilioAuthToken || "";
+        els.questions.value = draft.questions || defaultQuestions.join("\n");
+        els.deployUrl.textContent = window.location.origin;
+      }
+
+      function collectConfig() {
+        return {
+          destinationPhoneNumber: els.destinationPhoneNumber.value.trim(),
+          twilioPhoneNumber: els.twilioPhoneNumber.value.trim(),
+          twilioAccountSid: els.twilioAccountSid.value.trim(),
+          twilioAuthToken: els.twilioAuthToken.value.trim(),
+          questions: els.questions.value.split("\n").map((line) => line.trim()).filter(Boolean),
+        };
+      }
+
+      function setStatus(text, isError = false) {
+        els.resultText.textContent = text;
+        els.modeDot.style.color = isError ? "#ef4444" : "#22c55e";
+        els.modeText.textContent = isError ? "erro" : "pronto";
+      }
+
+      els.saveAndCallBtn.addEventListener("click", async () => {
+        els.saveAndCallBtn.disabled = true;
+        try {
+          const payload = collectConfig();
+          saveDraft();
+          const response = await fetch("/api/start", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await response.json();
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Falha ao iniciar a ligação");
+          }
+          setStatus(`Ligação iniciada. CallSid: ${data.callSid}`);
+        } catch (error) {
+          setStatus(error.message, true);
+        } finally {
+          els.saveAndCallBtn.disabled = false;
+        }
+      });
+
+      els.clearBtn.addEventListener("click", () => {
+        localStorage.removeItem("twilio-trial-draft");
+        hydrate();
+        setStatus("formulário limpo");
+      });
+
+      hydrate();
+    </script>
+  </body>
+</html>
